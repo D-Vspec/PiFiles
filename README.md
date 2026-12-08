@@ -13,6 +13,7 @@ It holds PDFs of kept Daily Feed items (blogs rendered by PiMiniCPM's digest, ar
 ## Access
 - **Uploads:** only from containers on the internal Docker network `pifiles` (PiMiniCPM's `digest` and `trilium-saver`).
 - **Browser:** https://dvpi-1.tailaae134.ts.net:8443 (tailnet only: `tailscale serve --bg --https=8443 http://127.0.0.1:8095`; never funnel).
+- **LAN:** http://dvpi.local (port 80). Trilium notes link here.
 - **iPad / Apple Notes:** Files → ⋯ → Connect to Server → `smb://192.168.137.2`, Guest. It's a read-only share on the Pi's LAN address only. Then Notes → Attach File can browse `papers/` and `blogs/`.
 
 ## Deploy (Pi)

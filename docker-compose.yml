@@ -18,6 +18,7 @@ services:
       - /mnt/drive/files:/data
     ports:
       - "127.0.0.1:8095:8000"        # tailscale serve only; never funnel
+      - "80:8000"                    # http://dvpi.local (LAN, like trilium:8080); the links in Trilium notes
     networks: [default, pifiles]
     mem_limit: 64m
 
