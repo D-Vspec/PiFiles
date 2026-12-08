@@ -6,6 +6,7 @@ It holds PDFs of kept Daily Feed items (blogs rendered by PiMiniCPM's digest, ar
 | | |
 |---|---|
 | `PUT /<path>` | `Authorization: Bearer $FILES_TOKEN`; writes via temp file + rename; 100 MB cap |
+| `DELETE /<path>` | same token; files only (used to drop PDFs whose Trilium note is gone) |
 | `GET /<path>` | the file, or an HTML listing for a directory; no auth |
 | paths | `[A-Za-z0-9._-]` segments only; no `..`, no dotfiles |
 

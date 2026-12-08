@@ -1,4 +1,4 @@
-//! pifiles: a tiny file server. PUT with a bearer token writes a file; GET serves files and directory listings.
+//! pifiles: a tiny file server. PUT/DELETE with a bearer token write/remove a file; GET serves files and listings.
 //!
 //!   FILES_TOKEN=... FILES_ROOT=/data FILES_ADDR=0.0.0.0:8000 pifiles
 //!   pifiles --test        self-check
@@ -106,6 +106,19 @@ fn handle(mut req: Request, root: &Path, token: &str) {
                 }
             }
         }
+        Method::Delete => {
+            let auth = req.headers().iter().find(|h| h.field.equiv("Authorization")).map(|h| h.value.as_str().to_string());
+            if !authorized(auth.as_deref(), token) {
+                req.respond(text(401, "unauthorized\n"))
+            } else if !path.is_file() {
+                req.respond(text(404, "not a file\n")) // files only: never a directory
+            } else {
+                match fs::remove_file(&path) {
+                    Ok(()) => req.respond(text(204, "")),
+                    Err(e) => req.respond(text(500, &format!("{e}\n"))),
+                }
+            }
+        }
         Method::Get | Method::Head => {
             if path.is_dir() {
                 if !url.split('?').next().unwrap_or("").ends_with('/') {
@@ -124,7 +137,7 @@ fn handle(mut req: Request, root: &Path, token: &str) {
                 }
             }
         }
-        _ => req.respond(text(405, "GET or PUT\n")),
+        _ => req.respond(text(405, "GET, PUT or DELETE\n")),
     };
 }
 
