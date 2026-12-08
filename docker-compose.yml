@@ -2,7 +2,7 @@
 #   files: PUT with FILES_TOKEN from containers on the internal "pifiles" network (PiMiniCPM's digest and
 #          trilium-saver join it as an external network); GET for you via tailscale serve
 #          (https://dvpi-1.tailaae134.ts.net:8443 -> 127.0.0.1:8095).
-#   smb:   the same folder as a read-only guest share on the LAN only: smb://192.168.137.2/files
+#   smb:   the same folder as a read-only guest share on any network the Pi is on: smb://dvpi.local/files
 # Bring this stack up before PiMiniCPM's, so the network exists.
 #   docker compose up -d --build
 services:
@@ -30,7 +30,7 @@ services:
       - /mnt/drive/files:/files:ro   # read-only at the mount, as well as in smb.conf
       - ./smb.conf:/etc/samba/smb.conf:ro
     ports:
-      - "192.168.137.2:445:445"      # br0 (laptop + dvpifi) only: 0.0.0.0 would also listen upstream
+      - "445:445"                    # every interface: works on any Wi-Fi the Pi joins, and over Tailscale
     mem_limit: 128m
 
 networks:
